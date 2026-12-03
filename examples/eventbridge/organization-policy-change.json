@@ -1,0 +1,20 @@
+{
+  "Name": "sec-organization-policy-change",
+  "Description": "SCP or RCP created, changed, attached, detached, or a policy type disabled. Deploy in the management account in us-east-1.",
+  "EventPattern": {
+    "source": ["aws.organizations"],
+    "detail-type": ["AWS API Call via CloudTrail"],
+    "detail": {
+      "eventName": [
+        "CreatePolicy",
+        "UpdatePolicy",
+        "DeletePolicy",
+        "AttachPolicy",
+        "DetachPolicy",
+        "DisablePolicyType",
+        "LeaveOrganization",
+        "RemoveAccountFromOrganization"
+      ]
+    }
+  }
+}

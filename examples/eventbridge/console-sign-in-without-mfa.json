@@ -1,0 +1,18 @@
+{
+  "Name": "sec-console-sign-in-no-mfa",
+  "Description": "Successful IAM user console sign in without MFA. Identity Center sign ins do not produce this event shape, so noise should be near zero.",
+  "EventPattern": {
+    "detail-type": ["AWS Console Sign In via CloudTrail"],
+    "detail": {
+      "userIdentity": {
+        "type": ["IAMUser"]
+      },
+      "additionalEventData": {
+        "MFAUsed": ["No"]
+      },
+      "responseElements": {
+        "ConsoleLogin": ["Success"]
+      }
+    }
+  }
+}

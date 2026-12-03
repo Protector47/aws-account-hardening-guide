@@ -1,0 +1,18 @@
+{
+  "Name": "sec-iam-user-and-key-creation",
+  "Description": "New IAM users, console passwords, or access keys. IAM events are delivered to EventBridge in us-east-1.",
+  "EventPattern": {
+    "source": ["aws.iam"],
+    "detail-type": ["AWS API Call via CloudTrail"],
+    "detail": {
+      "eventName": [
+        "CreateUser",
+        "CreateLoginProfile",
+        "CreateAccessKey",
+        "AttachUserPolicy",
+        "PutUserPolicy",
+        "UpdateAssumeRolePolicy"
+      ]
+    }
+  }
+}

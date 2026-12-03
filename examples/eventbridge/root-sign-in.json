@@ -1,0 +1,12 @@
+{
+  "Name": "sec-root-sign-in",
+  "Description": "Any console sign in by a root user. Pairs with AWS-DET-04 and AWS-ORG-07.",
+  "EventPattern": {
+    "detail-type": ["AWS Console Sign In via CloudTrail"],
+    "detail": {
+      "userIdentity": {
+        "type": ["Root"]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "Name": "sec-guardduty-high",
+  "Description": "GuardDuty findings with severity 7 or higher. Deploy in the delegated admin account in each region, since findings are regional.",
+  "EventPattern": {
+    "source": ["aws.guardduty"],
+    "detail-type": ["GuardDuty Finding"],
+    "detail": {
+      "severity": [{ "numeric": [">=", 7] }]
+    }
+  }
+}

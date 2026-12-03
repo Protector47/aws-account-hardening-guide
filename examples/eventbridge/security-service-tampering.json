@@ -1,0 +1,24 @@
+{
+  "Name": "sec-security-service-tampering",
+  "Description": "Calls that stop or weaken CloudTrail, GuardDuty, Config, or Security Hub. With the baseline SCP these should only come from org-security-admin, so treat anything else as an incident.",
+  "EventPattern": {
+    "source": ["aws.cloudtrail", "aws.guardduty", "aws.config", "aws.securityhub"],
+    "detail-type": ["AWS API Call via CloudTrail"],
+    "detail": {
+      "eventName": [
+        "StopLogging",
+        "DeleteTrail",
+        "UpdateTrail",
+        "PutEventSelectors",
+        "DeleteDetector",
+        "UpdateDetector",
+        "DisassociateFromAdministratorAccount",
+        "CreateFilter",
+        "StopConfigurationRecorder",
+        "DeleteConfigurationRecorder",
+        "DeleteDeliveryChannel",
+        "DisableSecurityHub"
+      ]
+    }
+  }
+}
